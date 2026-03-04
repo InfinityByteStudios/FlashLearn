@@ -1,0 +1,24 @@
+# ========================================
+# FlashLearn – Netlify Configuration
+# ========================================
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[dev]
+  publish = "public"
+  port = 8888
+  autoLaunch = false
+
+# Redirect /api/* calls to serverless functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA-style fallback (optional, for future SPA migration)
+# [[redirects]]
+#   from = "/*"
+#   to = "/index.html"
+#   status = 200

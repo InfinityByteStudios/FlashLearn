@@ -1,0 +1,15 @@
+{
+  "name": "flashlearn",
+  "version": "1.0.0",
+  "description": "FlashLearn – AI-Powered Study Hub",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "keywords": ["study", "flashcards", "quiz", "ai", "education"],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

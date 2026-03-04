@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards – FlashLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/flashcards.css">
+</head>
+<body>
+
+  <!-- Navigation (injected by JS) -->
+  <nav class="nav" id="nav"></nav>
+
+  <!-- Main Content -->
+  <main class="page-content">
+    <div class="container">
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state">
+        <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L12 12.75 6.429 9.75m11.142 0l4.179 2.25-9.75 5.25-9.75-5.25 4.179-2.25" />
+        </svg>
+        <h3>No Flashcards Available</h3>
+        <p>Generate study materials first to review flashcards.</p>
+        <a href="/" class="btn btn-primary">Go to Input Page</a>
+      </div>
+
+      <!-- Flashcard Section -->
+      <div id="flashcard-section" class="hidden">
+
+        <!-- Header -->
+        <div class="flashcard-header">
+          <h2 id="flashcard-title">Flashcards</h2>
+          <div class="flashcard-meta">
+            <span id="flashcard-progress-text">Card 1 of 6</span>
+          </div>
+          <div class="progress-bar" style="max-width: 400px; margin: 0 auto;">
+            <div class="progress-bar-fill" id="flashcard-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="flashcard-container">
+          <div class="flashcard-wrapper" id="flashcard-wrapper">
+            <div class="flashcard" id="flashcard">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-face-label">Question</span>
+                <p class="flashcard-face-text" id="flashcard-front-text"></p>
+                <span class="flashcard-hint">Click to reveal answer</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-face-label">Answer</span>
+                <p class="flashcard-face-text" id="flashcard-back-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flashcard-nav">
+            <button class="flashcard-nav-btn" id="prev-btn" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+
+            <button class="flashcard-flip-btn" id="flip-btn">Flip Card</button>
+
+            <span class="flashcard-counter" id="flashcard-counter">1 / 6</span>
+
+            <button class="flashcard-nav-btn" id="next-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Review Buttons -->
+          <div class="flashcard-review">
+            <button class="review-btn know" id="know-btn">
+              &#10003; I Know This
+            </button>
+            <button class="review-btn review" id="review-btn">
+              &#8635; Needs Review
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="flashcard-stats">
+            <div class="flashcard-stat">
+              <div class="flashcard-stat-value known" id="stat-known">0</div>
+              <div class="flashcard-stat-label">Known</div>
+            </div>
+            <div class="flashcard-stat">
+              <div class="flashcard-stat-value review" id="stat-review">0</div>
+              <div class="flashcard-stat-label">Review</div>
+            </div>
+            <div class="flashcard-stat">
+              <div class="flashcard-stat-value remaining" id="stat-remaining">0</div>
+              <div class="flashcard-stat-label">Remaining</div>
+            </div>
+          </div>
+
+          <!-- Keyboard Hints -->
+          <div class="keyboard-hints">
+            <p>
+              <kbd>&larr;</kbd> Previous &nbsp;&nbsp;
+              <kbd>&rarr;</kbd> Next &nbsp;&nbsp;
+              <kbd>Space</kbd> Flip
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="/assets/js/pages/flashcards.js"></script>
+</body>
+</html>
